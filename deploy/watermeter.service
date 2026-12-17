@@ -1,0 +1,15 @@
+[Unit]
+Description=Smart water meter and valve controller
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 -m watermeter run --config /etc/watermeter/config.json
+WorkingDirectory=/opt/watermeter
+EnvironmentFile=/etc/watermeter/env
+Restart=always
+RestartSec=3
+User=watermeter
+Group=gpio
+
+[Install]
+WantedBy=multi-user.target

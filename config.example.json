@@ -1,0 +1,10 @@
+{
+  "driver": "gpio",
+  "db_path": "/var/lib/watermeter/watermeter.db",
+  "utc_offset_hours": 3,
+  "sensor": {"pulses_per_litre": 450, "gpio_pin": 17},
+  "valve": {"kind": "motor", "open_pin": 23, "close_pin": 24, "open_limit_pin": 25, "closed_limit_pin": 8, "travel_timeout_s": 30},
+  "leak": {"burst_lpm": 30, "burst_s": 20, "leak_minutes": 120, "leak_shutoff": false},
+  "billing": {"mode": "prepaid", "currency": "KES", "tiers": [[6000, 50.0], [20000, 80.0], [null, 120.0]], "initial_balance": "0", "low_credit": "50"},
+  "api": {"enabled": true, "host": "127.0.0.1", "port": 8080}
+}
